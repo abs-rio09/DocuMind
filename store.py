@@ -1,4 +1,4 @@
-"""Step 2 of RAG: embed chunks with Gemini and store them in ChromaDB."""
+"""Step 3 of RAG: embed chunks with Gemini and store them in ChromaDB."""
 import sys
 from dotenv import load_dotenv
 from langchain_chroma import Chroma

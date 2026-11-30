@@ -1,4 +1,4 @@
-"""Step 1 of RAG: read a PDF and split it into page-tagged chunks."""
+"""Step 2 of RAG: read a PDF and split it into page-tagged chunks."""
 import sys
 from pathlib import Path
 from pypdf import PdfReader
