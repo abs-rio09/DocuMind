@@ -137,4 +137,3 @@ DocuMind/
 
 **Abu Bakkar Siddik**, [@abs-rio09](https://github.com/abs-rio09)
 
-Built as a portfolio project for AI/ML internship applications.
