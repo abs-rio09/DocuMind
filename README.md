@@ -1,6 +1,17 @@
 # DocuMind
 
+[![Python 3.14](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![LangChain](https://img.shields.io/badge/LangChain-RAG-1C3C3C?logo=langchain&logoColor=white)](https://www.langchain.com/)
+[![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
+[![ChromaDB](https://img.shields.io/badge/ChromaDB-vector%20store-FF6446)](https://www.trychroma.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **Chat with your PDFs in Bangla or English, and get answers that cite their source pages.**
+
+| Upload and index | English answer with sources | Bangla answer with sources |
+|:---:|:---:|:---:|
+| ![Upload and index a PDF](docs/screenshots/upload.png) | ![English question and answer](docs/screenshots/answer-english.png) | ![Bangla question and answer](docs/screenshots/answer-bangla.png) |
 
 DocuMind is a Retrieval-Augmented Generation (RAG) chatbot. Upload a PDF and ask questions about it. DocuMind finds the most relevant passages and answers **only from the document**, in the same language you asked in. Every answer lists the pages it came from, so you can check it.
 
@@ -9,30 +20,27 @@ DocuMind is a Retrieval-Augmented Generation (RAG) chatbot. Upload a PDF and ask
 - **Bangla + English:** ask in either language and get the answer in the same language. Chunking also splits on the Bangla sentence mark `।`.
 - **Source pages:** answers cite pages inline, like `(p. 3)`, and list them under the answer.
 - **Grounded answers:** if the answer isn't in the PDF, DocuMind says so instead of making something up.
-- **Multiple PDFs:** each indexed PDF can be selected, and questions search only that PDF. Each PDF keeps its own chat history.
+- **Multiple PDFs:** pick any indexed PDF, and questions search only that PDF. Each PDF keeps its own chat history.
 - **Persistent index:** embeddings are stored in ChromaDB, so PDFs stay indexed after a restart. Re-indexing the same file updates it instead of duplicating it.
 - **Friendly errors:** Gemini rate limits (429) and busy servers (503) show a clear message instead of a crash.
 
-## Demo
-
-Example questions (one in each language) about an indexed PDF:
-
-| Language | Question |
-|----------|----------|
-| English  | *What is the main topic of this document?* |
-| Bangla   | *এই ডকুমেন্টের মূল বিষয় কী?* |
-
-DocuMind answers each question in the language it was asked in and shows the source pages under the answer, like `Sources: p. 2, p. 5`.
-
 ## How it works
 
-```
-PDF ──► pypdf (text per page) ──► chunk (1000 chars, 200 overlap)
-     ──► Gemini embeddings ──► ChromaDB (with source + page metadata)
-
-Question ──► embed ──► top-4 similar chunks (from the selected PDF)
-         ──► Gemini chat model (answer only from context, cite pages)
-         ──► answer + source pages
+```mermaid
+flowchart LR
+    subgraph Indexing
+        A[PDF] --> B[pypdf<br/>text per page]
+        B --> C[Chunks<br/>1000 chars, 200 overlap]
+        C --> D[Gemini embeddings]
+        D --> E[(ChromaDB<br/>source + page metadata)]
+    end
+    subgraph Answering
+        Q[Question] --> F[Embed question]
+        F --> G[Top-4 chunks<br/>from the selected PDF]
+        E --> G
+        G --> H[Gemini chat model<br/>answer only from context]
+        H --> I[Answer + source pages]
+    end
 ```
 
 ## Tech stack
@@ -70,7 +78,7 @@ GOOGLE_API_KEY=your_key_here
 
 `.env` is in `.gitignore`. Never commit your real key.
 
-## How to run
+## Usage
 
 **Web app:**
 
@@ -78,7 +86,9 @@ GOOGLE_API_KEY=your_key_here
 streamlit run app.py
 ```
 
-Then open http://localhost:8501, upload a PDF in the sidebar, click **Index PDF**, and start asking questions.
+1. Open http://localhost:8501.
+2. Upload a PDF in the sidebar and click **Index PDF**.
+3. Pick the PDF under **Ask about** and type a question in Bangla or English.
 
 **Command-line checks (optional):**
 
@@ -92,24 +102,18 @@ python rag.py "your question"                  # answer from all indexed PDFs
 
 ```
 DocuMind/
-├── app.py            # Streamlit UI: upload, index, chat, friendly errors
-├── rag.py            # Retrieval + Gemini answer with source pages
-├── store.py          # Gemini embeddings + ChromaDB store
-├── ingest.py         # PDF loading and page-tagged chunking
-├── config.py         # All settings: models, chunk size, top-k, retries
-├── requirements.txt
-├── .env.example      # Template for your API key
-├── data/             # Uploaded PDFs (git-ignored)
-└── chroma_db/        # Vector database (git-ignored)
+├── app.py               # Streamlit UI: upload, index, chat, friendly errors
+├── rag.py               # Retrieval + Gemini answer with source pages
+├── store.py             # Gemini embeddings + ChromaDB store
+├── ingest.py            # PDF loading and page-tagged chunking
+├── config.py            # All settings: models, chunk size, top-k, retries
+├── requirements.txt     # Runtime dependencies
+├── requirements-dev.txt # Dev tools (Playwright, used for screenshots)
+├── .env.example         # Template for your API key
+├── docs/screenshots/    # README images
+├── data/                # Uploaded PDFs (git-ignored)
+└── chroma_db/           # Vector database (git-ignored)
 ```
-
-## Screenshots
-
-| Screen | Image |
-|--------|-------|
-| Upload and index a PDF | ![Upload and index](docs/screenshots/upload.png) |
-| English question with source pages | ![English answer](docs/screenshots/answer-english.png) |
-| Bangla question with source pages | ![Bangla answer](docs/screenshots/answer-bangla.png) |
 
 ## Limitations
 
@@ -117,6 +121,18 @@ DocuMind/
 - The Gemini free tier has rate limits. If you hit one, wait a minute and try again.
 - Re-uploading a changed PDF with the same name doesn't re-index it. Rename the file instead.
 
+## Future work
+
+- **OCR for scanned PDFs**, so image-only pages can be read too.
+- **Re-index button** to refresh a PDF that changed but kept the same name.
+- **Deployment** to a public demo, for example Streamlit Community Cloud.
+
+## License
+
+[MIT](LICENSE)
+
 ## Author
 
-Built by [abs-rio09](https://github.com/abs-rio09) as a portfolio project for AI/ML internship applications.
+**Abu Bakkar Siddik**, [@abs-rio09](https://github.com/abs-rio09)
+
+Built as a portfolio project for AI/ML internship applications.

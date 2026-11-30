@@ -48,9 +48,21 @@ if "indexed" not in st.session_state:
 if "chats" not in st.session_state:
     st.session_state.chats = {}     # filename -> list of chat messages
 
+def select_uploaded() -> None:
+    """When a PDF that is already indexed is uploaded, switch the dropdown to it.
+
+    Runs as a callback (before the script reruns), so it may set the
+    dropdown's value before the dropdown is drawn.
+    """
+    f = st.session_state.get("pdf_upload")
+    if f is not None and Path(f.name).name in st.session_state.indexed:
+        st.session_state.selected_pdf = Path(f.name).name
+
+
 with st.sidebar:
     st.header("Upload a PDF")
-    uploaded = st.file_uploader("Choose a PDF", type="pdf")
+    uploaded = st.file_uploader("Choose a PDF", type="pdf", key="pdf_upload",
+                                on_change=select_uploaded)
 
     if uploaded is not None:
         name = Path(uploaded.name).name   # drop any folder parts from the name
