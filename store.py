@@ -31,6 +31,17 @@ def add_pdf(pdf_path: str) -> int:
     return len(chunks)
 
 
+def list_sources() -> dict[str, int]:
+    """Return {pdf filename: chunk count} for every PDF already in the store.
+
+    Reads stored metadata only, so it makes no Gemini API calls.
+    """
+    counts: dict[str, int] = {}
+    for meta in get_store().get(include=["metadatas"])["metadatas"]:
+        counts[meta["source"]] = counts.get(meta["source"], 0) + 1
+    return counts
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit('Usage: python store.py data/file.pdf "test question"')
