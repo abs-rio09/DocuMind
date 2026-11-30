@@ -20,6 +20,7 @@ It's a portfolio project for AI/ML internship applications.
 - `store.py`: `get_store()` opens Chroma. `add_pdf()` chunks, embeds and stores a PDF with stable IDs `{source}-{i}`, so re-running a PDF updates it instead of making duplicates. `list_sources()` returns `{filename: chunk_count}` from stored metadata (no API calls).
 - `rag.py`: `answer(question, source=None)` returns `(answer_text, sorted_pages)`. It retrieves `TOP_K` chunks (only from `source` if given), tags them with their pages, and uses a prompt that only allows answers from the context and in the question's language, with inline `(p. N)` citations. The chat model uses `max_retries=MAX_RETRIES` (total attempts).
 - `app.py`: Streamlit UI. The sidebar uploads a PDF to `data/` and indexes it. The PDF list starts from `list_sources()`, so a reload doesn't force re-indexing. Chat searches only the selected PDF, keeps a history per PDF, and shows source pages. `show_error()` turns Gemini 429 and 500/503/504 errors into friendly messages by following the exception's `__cause__` chain to the google-genai error's `.code`.
+- `scripts/take_screenshots.py`: Playwright script for the README images in `docs/screenshots/`. It needs a running app, and its dev dependency is in `requirements-dev.txt`. Each question costs 1 embedding + 1 chat call.
 - Embedding retries are left at the library default, which is one attempt with no retries. The embeddings class has no retry setting, so this is intentional.
 
 CLI checks:
@@ -34,7 +35,7 @@ CLI checks:
 3. Store (`store.py`): done
 4. RAG (`rag.py`): done
 5. Streamlit UI (`app.py`): done
-6. README + push to GitHub (`abs-rio09`): next
+6. README + push to GitHub: done, public at https://github.com/abs-rio09/DocuMind
 
 Later, maybe: a Re-index button for a changed PDF with the same name (skipped for now).
 

@@ -109,6 +109,8 @@ DocuMind/
 ├── config.py            # All settings: models, chunk size, top-k, retries
 ├── requirements.txt     # Runtime dependencies
 ├── requirements-dev.txt # Dev tools (Playwright, used for screenshots)
+├── scripts/
+│   └── take_screenshots.py  # Regenerates docs/screenshots with Playwright
 ├── .env.example         # Template for your API key
 ├── docs/screenshots/    # README images
 ├── data/                # Uploaded PDFs (git-ignored)
