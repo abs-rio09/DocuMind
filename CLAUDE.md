@@ -8,7 +8,7 @@ It's a portfolio project for AI/ML internship applications.
 - Python 3.14 in `venv/`
 - LangChain (`langchain-core`, `langchain-text-splitters`, `langchain-google-genai`, `langchain-chroma`). Do not use `langchain-community`.
 - Gemini API (free tier). Key `GOOGLE_API_KEY` is loaded from `.env` via `python-dotenv`
-  - Chat model: `gemini-3.8-flash`
+  - Chat model: `gemini-3.5-flash-lite`
   - Embeddings: `models/gemini-embedding-001`
 - ChromaDB (persistent, `chroma_db/`, collection `documind`)
 - pypdf for PDF text extraction

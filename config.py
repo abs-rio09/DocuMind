@@ -1,5 +1,5 @@
 """Central settings for DocuMind — change models/sizes here only."""
-CHAT_MODEL = "gemini-3.8-flash"
+CHAT_MODEL = "gemini-3.5-flash-lite"
 EMBED_MODEL = "models/gemini-embedding-001"
 CHUNK_SIZE = 1000       # characters per chunk
 CHUNK_OVERLAP = 200     # shared characters between neighbouring chunks

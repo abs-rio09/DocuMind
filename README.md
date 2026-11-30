@@ -41,7 +41,7 @@ Question ──► embed ──► top-4 similar chunks (from the selected PDF)
 |------|------|
 | Language | Python 3.14 |
 | RAG framework | LangChain (`langchain-core`, `langchain-text-splitters`, `langchain-google-genai`, `langchain-chroma`) |
-| Chat model | Google Gemini `gemini-3.8-flash` (free tier) |
+| Chat model | Google Gemini `gemini-3.5-flash-lite` (free tier) |
 | Embeddings | Google Gemini `models/gemini-embedding-001` |
 | Vector store | ChromaDB (persistent, local) |
 | PDF parsing | pypdf |
